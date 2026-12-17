@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight, Play, Send, Server, Monitor, Braces, Globe, Shield,
-  Bug, Workflow, Code2, Sparkles, ChevronRight, MousePointerClick
+  Bug, Workflow, Code2, ChevronRight, MousePointerClick
 } from 'lucide-react';
 import Button from '../components/common/Button';
 import Badge from '../components/common/Badge';
@@ -167,7 +167,7 @@ function HeroIllustration() {
               exit={{ opacity: 0 }}
               className="p-3 bg-[#FBFAF3] border-2 border-dashed border-ink/30 rounded-lg font-mono text-sm text-[#666]"
             >
-              <span className="text-ink">Tip:</span> A response follows the same path back — carrying data (or an error) to your app.
+              <span className="text-ink">Tip:</span> A response follows the same path back - carrying data (or an error) to your app.
             </motion.div>
           )}
         </AnimatePresence>
@@ -316,10 +316,6 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <div>
               <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
-                <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-white border-2 border-ink rounded-full shadow-[2px_2px_0px_#171717] font-mono text-xs font-semibold text-[#444] mb-6">
-                  <Sparkles size={14} className="text-[#6a8f1a]" />
-                  The hands-on API learning playground
-                </span>
                 <h1 className="font-display font-bold text-4xl sm:text-5xl md:text-6xl text-ink leading-[0.95] tracking-tight">
                   APIs shouldn't feel
                   <span className="relative inline-block ml-2 sm:ml-3">

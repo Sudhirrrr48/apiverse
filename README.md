@@ -21,15 +21,6 @@ npm run preview   # preview build
 npm run lint      # check code
 ```
 
-## Deploy
-
-Vercel / Netlify:
-
-- Build command: `npm run build`
-- Output folder: `dist`
-
-`npx vercel` then `npx vercel --prod` also works.
-
 ## Pages
 
 `/` · `/playground` · `/http-methods` · `/request-builder` · `/json-lab` · `/integration-lab` · `/errors` · `/auth-lab`

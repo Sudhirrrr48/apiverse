@@ -3,87 +3,86 @@ import { Play, Code2, ChevronRight, Lightbulb } from 'lucide-react';
 import JsonViewer from '../components/common/JsonViewer';
 import Toast from '../components/common/Toast';
 
-const JS_SNIPPET = `// 1. We call fetch() with the API URL.
-//    fetch() sends an HTTP GET request.
+const JS_SNIPPET = `// 1. Ask for data.
 fetch("https://jsonplaceholder.typicode.com/users/1")
 
-  // 2. The server responds. We convert the response to JSON.
+  // 2. Read the reply as JSON.
   .then((response) => response.json())
 
-  // 3. Now we have the data. We can use it in our app.
+  // 3. Use the data.
   .then((data) => {
     console.log("User name:", data.name);
     console.log(data);
   })
 
-  // 4. If something goes wrong (network error, bad URL), we catch it.
+  // 4. Handle errors.
   .catch((error) => {
     console.error("Request failed:", error.message);
   });`;
 
 const JS_EXPLANATIONS = {
-  1: "fetch() is the browser's built-in way to make HTTP requests. Here we give it a URL - by default it sends a GET request.",
-  2: "The server sends back a Response object. .json() reads the body and parses it into a JavaScript object we can use.",
-  3: "This is where your app actually uses the data - show it on the page, store it, etc. In this example we log it.",
-  4: "Networks fail. APIs go down. .catch() lets you handle errors gracefully instead of crashing your app.",
+  1: 'fetch() sends a GET request to the URL.',
+  2: '.json() turns the reply into a JavaScript object.',
+  3: 'Now you can use the data — here we print it.',
+  4: '.catch() handles network or URL errors.',
 };
 
 const REACT_SNIPPET = `import { useState, useEffect } from "react";
 
 function UserProfile() {
-  // 1. State: where we store the data, loading, and error.
+  // 1. Store data, loading, and error.
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // 2. useEffect runs after the component appears on screen.
+  // 2. Runs when the page loads.
   useEffect(() => {
-    // 3. Fetch data from the API.
+    // 3. Fetch the data.
     fetch("https://jsonplaceholder.typicode.com/users/1")
       .then((response) => {
         if (!response.ok) throw new Error("Request failed");
         return response.json();
       })
       .then((data) => {
-        // 4. Save the data into state.
+        // 4. Save the data.
         setUser(data);
         setLoading(false);
       })
       .catch((err) => {
-        // 5. Save the error so we can show a message.
+        // 5. Save the error.
         setError(err.message);
         setLoading(false);
       });
   }, []);
 
-  // 6. Render different UI based on the state.
+  // 6. Show loading, error, or data.
   if (loading) return <p>Loading...</p>;
   if (error) return <p>Something went wrong: {error}</p>;
   return <h1>Hello, {user.name}!</h1>;
 }`;
 
 const REACT_EXPLANATIONS = {
-  1: "We create three pieces of state: the user data, a loading flag, and an error. This is the standard pattern for API calls in React.",
-  2: "useEffect with [] runs once when the component mounts - perfect for loading data when the page first appears.",
-  3: "We call the API. Note the response.ok check - fetch() doesn't throw on 404/500, so we check manually.",
-  4: "When data arrives, we store it in state. Calling setUser() tells React to re-render the component with the new data.",
-  5: "If anything fails, we store the error message so the UI can show something helpful instead of breaking.",
-  6: "The UI reflects the current state: loading spinner, error message, or the actual data. This is called 'conditional rendering'.",
+  1: 'Store the data, loading state, and error.',
+  2: 'useEffect with [] runs once when the page loads.',
+  3: 'Fetch the data. Check response.ok yourself.',
+  4: 'Save the data so the page can show it.',
+  5: 'Save the error so the page can show a message.',
+  6: 'Show loading, error, or data.',
 };
 
 const EXPRESS_SNIPPET = `// server.js (runs on a server, not in the browser)
 import express from "express";
 const app = express();
 
-// 1. Define a route: when someone sends GET /api/users...
+// 1. Answer GET /api/users.
 app.get("/api/users", (req, res) => {
-  // 2. This is where you'd normally query a database.
+  // 2. A real app would query a database.
   const users = [
     { id: 1, name: "Rahul Sharma", role: "Student" },
     { id: 2, name: "Priya Patel", role: "Developer" }
   ];
 
-  // 3. Send a JSON response back to the client.
+  // 3. Send JSON back.
   res.status(200).json({
     message: "Users fetched successfully",
     count: users.length,
@@ -91,16 +90,16 @@ app.get("/api/users", (req, res) => {
   });
 });
 
-// 4. Start the server on port 3000.
+// 4. Start on port 3000.
 app.listen(3000, () => {
   console.log("API server running on http://localhost:3000");
 });`;
 
 const EXPRESS_EXPLANATIONS = {
-  1: "This creates an endpoint. When a client sends a GET request to /api/users, this function runs.",
-  2: "In a real app this would be a database query (MongoDB, PostgreSQL, etc.). Here we use a hardcoded array to keep it simple.",
-  3: "res.json() sends a JSON response back to the client. We also set the status code to 200 (OK).",
-  4: "app.listen() starts the server. Once running, any app can send HTTP requests to it.",
+  1: 'This route answers GET /api/users.',
+  2: 'Real apps query a database. Here it is a fixed list.',
+  3: 'res.json() sends JSON back with status 200.',
+  4: 'The server starts on port 3000.',
 };
 
 const SIMULATED_JS_RESULT = {
@@ -190,7 +189,7 @@ function ExplanationPanel({ code, explanations, activeLine }) {
             {text ? `Line ${activeLine} explained` : 'Click a highlighted line'}
           </p>
           <p className="text-sm text-[#444] leading-relaxed">
-            {text || 'Lines with numbers have notes. Click one to read it in simple English.'}
+            {text || 'Click a numbered line to read its note.'}
           </p>
         </div>
       </div>
@@ -282,7 +281,7 @@ export default function IntegrationLab() {
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-wider text-[#777] mb-1">Example 1</p>
                   <h2 className="font-display font-bold text-2xl text-ink">JavaScript: ask for data</h2>
-                  <p className="text-[#555] mt-1">The simplest way to call an API from the browser.</p>
+                  <p className="text-[#555] mt-1">Call an API from the browser.</p>
                 </div>
               </div>
               <button onClick={runJs} disabled={jsLoading} className="nb-btn nb-btn-primary flex-shrink-0">
@@ -296,7 +295,7 @@ export default function IntegrationLab() {
                 <ExplanationPanel code={JS_SNIPPET} explanations={JS_EXPLANATIONS} activeLine={jsActiveLine} />
               </div>
               <div>
-                <ResultPanel title="Console / result" status={jsResult ? '200 OK' : null} note="Simulated response shown for a reliable demo.">
+                <ResultPanel title="Console / result" status={jsResult ? '200 OK' : null} note="Practice response.">
                   {jsLoading ? (
                     <div className="h-[220px] flex items-center justify-center font-mono text-sm text-[#666]">Fetching user...</div>
                   ) : jsResult ? (
@@ -318,7 +317,7 @@ export default function IntegrationLab() {
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-wider text-[#777] mb-1">Example 2</p>
                   <h2 className="font-display font-bold text-2xl text-ink">React: show data on a page</h2>
-                  <p className="text-[#555] mt-1">Get data when the page loads, and show loading or errors too.</p>
+                  <p className="text-[#555] mt-1">Load data when the page opens.</p>
                 </div>
               </div>
               <button onClick={runReact} disabled={reactLoading} className="nb-btn nb-btn-primary flex-shrink-0">
@@ -332,9 +331,9 @@ export default function IntegrationLab() {
                 <ExplanationPanel code={REACT_SNIPPET} explanations={REACT_EXPLANATIONS} activeLine={reactActiveLine} />
               </div>
               <div className="space-y-4">
-                <ResultPanel title="What the user sees" status={reactStage === 'done' ? 'Rendered' : null} note="This simulates the component's three states: loading, error, success.">
+                <ResultPanel title="What the user sees" status={reactStage === 'done' ? 'Rendered' : null} note="Shows loading, then the result.">
                   <div className="min-h-[140px] border-2 border-ink rounded-[10px] bg-[#FBFAF3] p-4 flex items-center justify-center">
-                    {reactStage === 'idle' && <p className="text-sm text-[#777] font-mono text-center">Component hasn't loaded data yet.<br/>Click "Run example".</p>}
+                    {reactStage === 'idle' && <p className="text-sm text-[#777] font-mono text-center">Not loaded yet.<br/>Click "Run example".</p>}
                     {reactStage === 'loading' && (
                       <div className="text-center">
                         <div className="flex justify-center gap-2 mb-2">
@@ -373,7 +372,7 @@ export default function IntegrationLab() {
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-wider text-[#777] mb-1">Example 3</p>
                   <h2 className="font-display font-bold text-2xl text-ink">Express: the server side (idea)</h2>
-                  <p className="text-[#555] mt-1">What a server looks like. It does not run here — we just pretend to send back the answer.</p>
+                  <p className="text-[#555] mt-1">A server's code. It does not run here.</p>
                 </div>
               </div>
               <button onClick={runExpress} disabled={expressLoading} className="nb-btn nb-btn-primary flex-shrink-0">
@@ -383,7 +382,7 @@ export default function IntegrationLab() {
 
             <div className="mb-5 p-4 bg-[#FFF9E6] border-2 border-ink rounded-xl">
               <p className="text-sm text-[#555]">
-                <span className="font-semibold text-ink">How it connects:</span> A React app sends a request → an Express route receives it → the server sends back JSON → React displays it. Same request/response cycle you learned earlier.
+                <span className="font-semibold text-ink">How it connects:</span> React sends a request → Express answers with JSON → React shows it.
               </p>
               <div className="mt-3 flex flex-wrap items-center gap-2 font-mono text-xs">
                 {['React app', 'HTTP request', 'Express route', 'JSON response', 'React UI'].map((step, i, arr) => (
@@ -401,7 +400,7 @@ export default function IntegrationLab() {
                 <ExplanationPanel code={EXPRESS_SNIPPET} explanations={EXPRESS_EXPLANATIONS} activeLine={expressActiveLine} />
               </div>
               <div>
-                <ResultPanel title="Simulated server response" status={expressResult ? '200 OK' : null} note="This is a simulated response showing what Express would return.">
+                <ResultPanel title="Simulated server response" status={expressResult ? '200 OK' : null} note="Practice response.">
                   {expressLoading ? (
                     <div className="h-[220px] flex items-center justify-center font-mono text-sm text-[#666]">Processing request...</div>
                   ) : expressResult ? (

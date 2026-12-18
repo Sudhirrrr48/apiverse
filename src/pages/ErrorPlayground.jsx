@@ -9,7 +9,7 @@ const ERRORS = [
     icon: CheckCircle2,
     color: '#D9F99D',
     text: '#365314',
-    meaning: 'The request worked exactly as expected.',
+    meaning: 'It worked.',
     example: 'You asked for a list of users, and the server returned them.',
     actionLabel: 'Simulate success',
     request: { method: 'GET', url: '/users' },
@@ -32,7 +32,7 @@ const ERRORS = [
     icon: CheckCircle2,
     color: '#BFDBFE',
     text: '#1e3a8a',
-    meaning: 'The request worked and a new resource was created.',
+    meaning: 'Something new was made.',
     example: 'You submitted a form and a new user was added.',
     actionLabel: 'Simulate create',
     request: { method: 'POST', url: '/users' },
@@ -51,7 +51,7 @@ const ERRORS = [
     icon: AlertTriangle,
     color: '#FED7AA',
     text: '#9a3412',
-    meaning: 'The server could not understand the request because something was wrong with it.',
+    meaning: 'The request was malformed.',
     example: 'You sent broken JSON or missed a required field.',
     actionLabel: 'Send invalid JSON',
     request: { method: 'POST', url: '/users', body: '{ "name": "Neha", }' },
@@ -71,7 +71,7 @@ const ERRORS = [
     icon: Lock,
     color: '#FDE68A',
     text: '#92400e',
-    meaning: 'You need to prove who you are, but no valid credentials were provided.',
+    meaning: 'You need to log in.',
     example: 'You tried to access a protected endpoint without a token.',
     actionLabel: 'Send without token',
     request: { method: 'GET', url: '/profile', headers: { Authorization: '(missing)' } },
@@ -91,7 +91,7 @@ const ERRORS = [
     icon: ShieldX,
     color: '#FBCFE8',
     text: '#9d174d',
-    meaning: 'The server knows who you are, but you are not allowed to do this.',
+    meaning: 'You are not allowed.',
     example: 'A student trying to delete an admin-only resource.',
     actionLabel: 'Simulate forbidden action',
     request: { method: 'DELETE', url: '/admin/settings' },
@@ -111,7 +111,7 @@ const ERRORS = [
     icon: SearchX,
     color: '#E0E7FF',
     text: '#3730a3',
-    meaning: 'The server could not find what you asked for.',
+    meaning: 'Not found.',
     example: 'You requested /users/99 but that user does not exist.',
     actionLabel: 'Request missing user',
     request: { method: 'GET', url: '/users/99' },
@@ -131,7 +131,7 @@ const ERRORS = [
     icon: Ban,
     color: '#DDD6FE',
     text: '#5b21b6',
-    meaning: 'The endpoint exists, but it does not accept this HTTP method.',
+    meaning: 'Wrong method.',
     example: 'Trying to DELETE the whole /users collection instead of one user.',
     actionLabel: 'Use wrong method',
     request: { method: 'DELETE', url: '/users' },
@@ -151,7 +151,7 @@ const ERRORS = [
     icon: Timer,
     color: '#FECACA',
     text: '#991b1b',
-    meaning: 'You sent too many requests in a short time. The server is asking you to slow down.',
+    meaning: 'Too many requests.',
     example: 'A script hitting an API hundreds of times per minute.',
     actionLabel: 'Simulate rate limit',
     request: { method: 'GET', url: '/users' },
@@ -171,7 +171,7 @@ const ERRORS = [
     icon: ServerCrash,
     color: '#FCA5A5',
     text: '#7f1d1d',
-    meaning: 'Something went wrong on the server side. The request may have been fine.',
+    meaning: 'Server error.',
     example: 'The server crashed while processing your request.',
     actionLabel: 'Simulate server failure',
     request: { method: 'GET', url: '/users' },
@@ -223,7 +223,7 @@ export default function ErrorPlayground() {
           <p className="section-kicker">When things go wrong</p>
           <h1 className="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-ink">Error Playground</h1>
           <p className="mt-3 text-lg text-[#555]">
-            Errors are not scary when you know what they mean. Try common API errors and see what the server says.
+            Try common status codes and see what the server says.
           </p>
         </div>
 
@@ -282,7 +282,7 @@ export default function ErrorPlayground() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="p-4 bg-[#FBFAF3] border-2 border-ink rounded-xl">
-                  <p className="text-[10px] font-mono uppercase tracking-wider text-[#777] mb-2">Real-life example</p>
+                  <p className="text-[10px] font-mono uppercase tracking-wider text-[#777] mb-2">Example</p>
                   <p className="text-sm text-[#444] leading-relaxed">{active.example}</p>
                 </div>
                 <div className="p-4 bg-[#FBFAF3] border-2 border-ink rounded-xl">
@@ -349,7 +349,7 @@ export default function ErrorPlayground() {
                         <AlertTriangle size={22} className="text-[#888]" />
                       </div>
                       <p className="font-display font-bold text-ink">Trigger an error</p>
-                      <p className="text-sm text-[#666] mt-1">Click the button above to see what this status code looks like.</p>
+                      <p className="text-sm text-[#666] mt-1">Click the button above to see the reply.</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -360,7 +360,7 @@ export default function ErrorPlayground() {
 
         <div className="mt-6 p-4 bg-white border-2 border-ink rounded-xl shadow-[3px_3px_0px_#171717]">
           <p className="text-sm text-[#555]">
-            <span className="font-semibold text-ink">Rule of thumb:</span> <span className="font-mono">2xx</span> = success, <span className="font-mono">4xx</span> = something wrong with the request, <span className="font-mono">5xx</span> = something wrong on the server.
+            <span className="font-semibold text-ink">Rule of thumb:</span> <span className="font-mono">2xx</span> = ok, <span className="font-mono">4xx</span> = request problem, <span className="font-mono">5xx</span> = server problem.
           </p>
         </div>
       </div>

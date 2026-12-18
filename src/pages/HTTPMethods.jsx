@@ -17,9 +17,9 @@ const methodInfo = {
     border: '#65a30d',
     verb: 'Read',
     simple: 'Ask the server for data. Nothing changes.',
-    realWorld: 'Loading a profile page — the app fetches your details to display them.',
+    realWorld: 'Loading a profile page.',
     actionLabel: 'Run GET request',
-    resultNote: 'The record was fetched. Notice: nothing was created, changed, or deleted.',
+    resultNote: 'Nothing changed — you only read data.',
   },
   POST: {
     color: 'blue',
@@ -27,9 +27,9 @@ const methodInfo = {
     border: '#3b82f6',
     verb: 'Add',
     simple: 'Send new data to the server to create something.',
-    realWorld: 'Submitting a sign-up form — a new user account is created.',
+    realWorld: 'A sign-up form.',
     actionLabel: 'Run POST request',
-    resultNote: 'A new record was created with its own id. The original record is still there.',
+    resultNote: 'A new record was added. The old one is still there.',
   },
   PUT: {
     color: 'orange',
@@ -37,9 +37,9 @@ const methodInfo = {
     border: '#f97316',
     verb: 'Replace all',
     simple: 'Replace an entire existing record with new data.',
-    realWorld: 'Editing your whole profile and saving — the full record is replaced.',
+    realWorld: 'Saving a whole profile.',
     actionLabel: 'Run PUT request',
-    resultNote: 'The entire record was replaced. Fields you did not send are gone — PUT means "full replacement".',
+    resultNote: 'The whole record was replaced. Missing fields are gone.',
   },
   PATCH: {
     color: 'yellow',
@@ -47,9 +47,9 @@ const methodInfo = {
     border: '#eab308',
     verb: 'Edit part',
     simple: 'Change only the fields you send. Everything else stays the same.',
-    realWorld: 'Changing just your email address — only that field is updated.',
+    realWorld: 'Changing only your email.',
     actionLabel: 'Run PATCH request',
-    resultNote: 'Only the email changed. name and role stayed the same — that is the key difference from PUT.',
+    resultNote: 'Only the email changed. The rest stayed the same.',
   },
   DELETE: {
     color: 'red',
@@ -57,9 +57,9 @@ const methodInfo = {
     border: '#ef4444',
     verb: 'Remove',
     simple: 'Ask the server to delete a record.',
-    realWorld: 'Deleting a post — the server removes it from the database.',
+    realWorld: 'Deleting a post.',
     actionLabel: 'Run DELETE request',
-    resultNote: 'The record was removed. A follow-up GET for this id would return 404 Not Found.',
+    resultNote: 'The record is gone. A GET would now return 404.',
   },
 };
 
@@ -149,7 +149,7 @@ export default function HTTPMethods() {
           <p className="section-kicker">Learn the 5 actions</p>
           <h1 className="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-ink">HTTP Methods, made obvious.</h1>
           <p className="mt-3 text-lg text-[#555]">
-            APIs use a few short words to say what you want to do. Same address, different word = different result.
+            One address, five actions. Pick one and run it.
           </p>
         </div>
 
@@ -188,9 +188,6 @@ export default function HTTPMethods() {
                   <Badge color={info.color}>{info.verb}</Badge>
                 </div>
                 <p className="text-[#555] mt-1 max-w-2xl">{info.simple}</p>
-                <p className="text-sm text-[#666] mt-2">
-                  <span className="font-semibold text-ink">Real life:</span> {info.realWorld}
-                </p>
               </div>
             </div>
             <div className="flex items-center gap-2">
@@ -255,7 +252,7 @@ export default function HTTPMethods() {
                   >
                     <div>
                       <p className="font-display font-bold text-ink">Click "{info.actionLabel}"</p>
-                      <p className="text-sm text-[#666] mt-1">to see what this method does to the data.</p>
+                      <p className="text-sm text-[#666] mt-1">to see what changes.</p>
                     </div>
                   </motion.div>
                 )}
@@ -285,18 +282,8 @@ export default function HTTPMethods() {
                 <div>
                   <p className="font-display font-bold text-sm text-ink mb-1">Remember this</p>
                   <p className="text-sm text-[#444] leading-relaxed">
-                    {hasRun ? info.resultNote : "Pick a method and run it. Pay attention to what changes in the data — and what doesn't."}
+                    {hasRun ? info.resultNote : 'Pick a method and run it to see what changes.'}
                   </p>
-                  {active === 'PUT' && hasRun && (
-                    <p className="text-sm text-[#444] mt-2 leading-relaxed">
-                      <span className="font-semibold text-ink">Compare with PATCH:</span> PATCH would keep the fields you didn't mention.
-                    </p>
-                  )}
-                  {active === 'PATCH' && hasRun && (
-                    <p className="text-sm text-[#444] mt-2 leading-relaxed">
-                      <span className="font-semibold text-ink">Compare with PUT:</span> PUT would replace the whole record (and drop missing fields).
-                    </p>
-                  )}
                 </div>
               </div>
             </div>

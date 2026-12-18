@@ -67,9 +67,9 @@ export default function AuthenticationLab() {
         statusText: 'OK',
         ok: true,
         body: {
-          message: 'Access granted. Token is valid.',
+          message: 'Access granted.',
           user: { id: 1, name: 'Rahul Sharma', role: 'Student' },
-          note: 'The server checked your token and allowed the request.'
+          note: 'Key checked and accepted.'
         }
       });
       showToast('The page opened (200 OK).', 'success');
@@ -80,8 +80,8 @@ export default function AuthenticationLab() {
         ok: false,
         body: {
           error: 'Unauthorized',
-          message: 'Missing or invalid access token.',
-          hint: 'Include the Authorization header with a valid Bearer token.'
+          message: 'Key missing or invalid.',
+          hint: 'Add the Authorization header.'
         }
       });
       showToast('The page said no (401).', 'error');
@@ -135,7 +135,7 @@ export default function AuthenticationLab() {
           </div>
           <div>
             <p className="font-display font-bold text-sm text-ink">Safe simulation</p>
-            <p className="text-sm text-[#555] mt-0.5">This is a learning demo. The token is fake, no real account is created, and nothing is sent to an authentication provider.</p>
+            <p className="text-sm text-[#555] mt-0.5">Practice only. The key is fake and no real account is made.</p>
           </div>
         </div>
 
@@ -214,7 +214,7 @@ export default function AuthenticationLab() {
 
               {loginStatus === 'error' && (
                 <div className="mt-4 p-3 bg-[#FEF2F2] border-2 border-[#dc2626] rounded-lg text-sm text-[#7f1d1d]">
-                  Those details are not right. Use the practice username and password shown above.
+                  Wrong details. Use the ones above.
                 </div>
               )}
             </div>
@@ -230,7 +230,7 @@ export default function AuthenticationLab() {
                     <p className="font-mono text-sm text-ink break-all">{token}</p>
                   </div>
                   <p className="text-sm text-[#555] leading-relaxed">
-                    In a real app, the server gives you this key after you log in. Your app keeps it and sends it with later requests to show who you are.
+                    In a real app, the server gives you this key. Your app sends it with later requests.
                   </p>
                 </div>
               ) : (
@@ -316,7 +316,7 @@ export default function AuthenticationLab() {
 
         <div className="mt-6 p-4 bg-white border-2 border-ink rounded-xl shadow-[3px_3px_0px_#171717]">
           <p className="text-sm text-[#555]">
-            <span className="font-semibold text-ink">The idea:</span> The key proves you logged in. You send it with your request in the <span className="font-mono">Authorization</span> header, so the server knows who you are without asking for your password again.
+            <span className="font-semibold text-ink">The idea:</span> The key proves you logged in. Send it in the <span className="font-mono">Authorization</span> header so the server knows who you are.
           </p>
         </div>
       </div>

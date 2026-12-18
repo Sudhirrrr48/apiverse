@@ -73,7 +73,6 @@ export default function Simulator() {
     setResponse(null);
     setConfirmReset(false);
 
-    const resource = url.split('/').filter(Boolean)[0] || 'resource';
     const prettyTarget = `${method.toUpperCase()} ${url}`;
 
     try {
@@ -83,12 +82,12 @@ export default function Simulator() {
       if (runIdRef.current !== thisRun) return;
 
       setStage(1);
-      setFlowMessage(`The app built an HTTP ${method.toUpperCase()} request for ${url}.`);
+      setFlowMessage(`App built a ${method.toUpperCase()} request for ${url}.`);
       await sleep(550);
       if (runIdRef.current !== thisRun) return;
 
       setStage(2);
-      setFlowMessage(`Request sent to the ${resource} endpoint. The server is processing it...`);
+      setFlowMessage('Sent to the server. Working on it...');
       const res = await simulateRequest({ method, url, body, headers });
       if (runIdRef.current !== thisRun) return;
 
@@ -104,8 +103,8 @@ export default function Simulator() {
       setStage(4);
       setFlowMessage(
         res.ok
-          ? `UI updated with the response. ${res.body?.message || 'Done.'}`
-          : `UI shows the error response. ${res.body?.message || 'Check the details on the right.'}`
+          ? `Page shows the result. ${res.body?.message || 'Done.'}`
+          : `The page shows an error. ${res.body?.message || 'Check the details on the right.'}`
       );
       showToast(res.ok ? `Request completed: ${res.status} ${res.statusText}` : `Request failed: ${res.status} ${res.statusText}`, res.ok ? 'success' : 'error');
     } catch (e) {
@@ -128,7 +127,7 @@ export default function Simulator() {
   const handleResetData = () => {
     if (!confirmReset) {
       setConfirmReset(true);
-      showToast('Click "Reset data" again to confirm. This clears your saved playground changes.', 'info');
+      showToast('Click Reset data again to clear saved changes.', 'info');
       window.setTimeout(() => setConfirmReset(false), 4000);
       return;
     }
@@ -150,7 +149,7 @@ export default function Simulator() {
               Visual API Simulator
             </h1>
             <p className="mt-3 text-[#555] text-lg max-w-2xl">
-              Build a request, send it, and watch what happens. Your changes are saved in this browser, so you can come back later.
+              Build a request, send it, and watch what happens. Your changes stay in this browser.
             </p>
           </div>
           <div className="flex items-center gap-2 text-xs font-mono text-[#666] bg-white border-2 border-ink rounded-lg px-3 py-2 shadow-[2px_2px_0px_#171717] self-start">
@@ -194,15 +193,15 @@ export default function Simulator() {
         <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="p-4 bg-white border-2 border-ink rounded-xl shadow-[3px_3px_0px_#171717]">
             <p className="font-display font-bold text-sm text-ink mb-1">Try this</p>
-            <p className="text-sm text-[#555]">Send <span className="font-mono text-ink">GET /users</span>, then <span className="font-mono text-ink">POST /users</span> with a new name, then GET again to see your new user.</p>
+            <p className="text-sm text-[#555]">Send <span className="font-mono text-ink">GET /users</span>, add a user with POST, then GET again.</p>
           </div>
           <div className="p-4 bg-[#FFF9E6] border-2 border-ink rounded-xl shadow-[3px_3px_0px_#171717]">
             <p className="font-display font-bold text-sm text-ink mb-1">Your changes stay here</p>
-            <p className="text-sm text-[#555]">Adds, edits, and deletes are saved in this browser. Refresh the page — your data is still there.</p>
+            <p className="text-sm text-[#555]">Your data stays after a refresh.</p>
           </div>
           <div className="p-4 bg-[#F2F4FF] border-2 border-ink rounded-xl shadow-[3px_3px_0px_#171717]">
             <p className="font-display font-bold text-sm text-ink mb-1">Nothing real is sent</p>
-            <p className="text-sm text-[#555]">There is no real server. The "server" is just JavaScript acting like one, so you can learn safely.</p>
+            <p className="text-sm text-[#555]">The server is pretend. Nothing goes online.</p>
           </div>
         </div>
       </div>

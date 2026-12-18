@@ -27,7 +27,7 @@ export default function JSONPlayground() {
 
   const validation = useMemo(() => {
     if (!input.trim()) {
-      return { ok: false, empty: true, error: { message: 'Nothing to validate yet. Type or load some JSON.' }, data: null };
+      return { ok: false, empty: true, error: { message: 'Nothing to check yet. Type or load some JSON.' }, data: null };
     }
     try {
       const data = JSON.parse(input);
@@ -99,7 +99,7 @@ export default function JSONPlayground() {
           <p className="section-kicker">Understand the data</p>
           <h1 className="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-ink">JSON Playground</h1>
           <p className="mt-3 text-lg text-[#555]">
-            JSON is how apps send and receive data. Paste it, break it, fix it, and see its shape.
+            Paste JSON, fix it, and see its shape.
           </p>
         </div>
 
@@ -144,7 +144,7 @@ export default function JSONPlayground() {
             </div>
 
             <p className="mt-4 text-xs text-[#777] font-mono">
-              Tip: try removing a quote or a comma to see how the validator reacts.
+              Try removing a quote or comma to see the error.
             </p>
           </div>
 
@@ -188,7 +188,7 @@ export default function JSONPlayground() {
                     </div>
                   </div>
                   <p className="text-sm text-[#555]">
-                    <span className="font-semibold text-ink">Looks good.</span> Apps can read this JSON and send it with a request or answer.
+                    <span className="font-semibold text-ink">Looks good.</span> Apps can read this.
                   </p>
                 </div>
               ) : (
@@ -206,7 +206,7 @@ export default function JSONPlayground() {
                   )}
                   {!validation.empty && (
                     <p className="mt-3 text-sm text-[#555]">
-                      Quick fixes: look for missing commas, unmatched braces, or keys without double quotes.
+                      Check commas, braces, and quotes.
                     </p>
                   )}
                 </div>
@@ -232,7 +232,7 @@ export default function JSONPlayground() {
                     <FileJson size={22} className="text-[#888]" />
                   </div>
                   <p className="font-display font-bold text-ink">No tree to show</p>
-                  <p className="text-sm text-[#666] mt-1">Fix the JSON on the left and the tree will appear here.</p>
+                  <p className="text-sm text-[#666] mt-1">Fix the JSON to see the tree.</p>
                 </div>
               )}
             </div>
@@ -242,15 +242,15 @@ export default function JSONPlayground() {
         <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="p-4 bg-white border-2 border-ink rounded-xl shadow-[3px_3px_0px_#171717]">
             <p className="font-display font-bold text-sm text-ink mb-1">What is JSON?</p>
-            <p className="text-sm text-[#555]">A simple text format for structured data. APIs use it to send and receive objects, lists, numbers, and text.</p>
+            <p className="text-sm text-[#555]">A simple format for data. APIs use it to send objects and lists.</p>
           </div>
           <div className="p-4 bg-[#FFF9E6] border-2 border-ink rounded-xl shadow-[3px_3px_0px_#171717]">
             <p className="font-display font-bold text-sm text-ink mb-1">Common mistake</p>
-            <p className="text-sm text-[#555]">Using single quotes or leaving a trailing comma. JSON is strict — but that's what makes it reliable.</p>
+            <p className="text-sm text-[#555]">Single quotes or a trailing comma. JSON needs double quotes.</p>
           </div>
           <div className="p-4 bg-[#ECFCCB] border-2 border-ink rounded-xl shadow-[3px_3px_0px_#171717]">
             <p className="font-display font-bold text-sm text-ink mb-1">Where you'll see it</p>
-            <p className="text-sm text-[#555]">In request bodies, API responses, config files, and pretty much everywhere data moves between apps.</p>
+            <p className="text-sm text-[#555]">In API requests, responses, and config files.</p>
           </div>
         </div>
       </div>

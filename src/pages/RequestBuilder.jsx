@@ -150,7 +150,7 @@ export default function RequestBuilderPage() {
             <p className="section-kicker">Send a real request</p>
             <h1 className="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-ink">Request Builder</h1>
             <p className="mt-3 text-lg text-[#555] max-w-2xl">
-              Ask a real website for data and see what it sends back. This uses your browser's built-in <span className="font-mono text-ink">fetch()</span> — it is not a pretend response.
+              Send a real request and see what comes back.
             </p>
           </div>
           <div className="inline-flex items-center gap-2 px-3 py-2 bg-[#FFF9E6] border-2 border-ink rounded-lg shadow-[2px_2px_0px_#171717] text-xs font-mono text-[#665c2e]">
@@ -224,7 +224,7 @@ export default function RequestBuilderPage() {
                     </button>
                   </div>
                   <p className="mt-1.5 text-[11px] text-[#666] leading-relaxed">
-                    This is the full web address the request goes to. You can change it.
+                    The address to ask.
                   </p>
                 </div>
               </div>
@@ -241,7 +241,7 @@ export default function RequestBuilderPage() {
                   </button>
                 </div>
                 {params.length === 0 ? (
-                  <p className="text-xs text-[#888] font-mono">No filters. That's fine — most examples work without them.</p>
+                  <p className="text-xs text-[#888] font-mono">No filters.</p>
                 ) : (
                   <div className="space-y-2">
                     {params.map((param, index) => (
@@ -276,7 +276,7 @@ export default function RequestBuilderPage() {
                   </div>
                 )}
                 <p className="mt-2 text-[10px] font-mono text-[#888]">
-                  Example: <span className="text-ink">limit = 3</span> means "send me 3 items". We add these to the address when you click Send.
+                  Example: <span className="text-ink">limit = 3</span> sends 3 items.
                 </p>
               </div>
 
@@ -290,7 +290,7 @@ export default function RequestBuilderPage() {
                   spellCheck={false}
                 />
                 <p className="mt-1.5 text-[11px] text-[#666] leading-relaxed">
-                  You can usually leave this as it is. It tells the server you want JSON back.
+                  Leave as is. It asks for JSON.
                 </p>
               </div>
 
@@ -306,8 +306,8 @@ export default function RequestBuilderPage() {
                 <CodeEditor value={body} onChange={setBody} language="json" height="220px" />
                 <p className="mt-2 text-xs text-[#777]">
                   {needsBody
-                    ? 'Type something like {"name": "Neha"} here first. Then click Tidy up JSON if you want it easier to read.'
-                    : 'GET only reads data, so this can stay empty.'}
+                    ? 'Try {"name": "Neha"}.'
+                    : 'GET needs no body.'}
                 </p>
               </div>
 
@@ -369,9 +369,9 @@ export default function RequestBuilderPage() {
                   <div>
                     <p className="font-display font-bold text-ink">{error.error}</p>
                     <p className="text-sm text-[#555] mt-1 leading-relaxed">{error.message}</p>
-                    <p className="text-xs text-[#666] mt-2">No problem — try another example above.</p>
+                    <p className="text-xs text-[#666] mt-2">Try another example above.</p>
                     {error.error?.toLowerCase().includes('cors') || error.message?.toLowerCase().includes('cors') ? (
-                      <p className="text-xs text-[#666] mt-2 font-mono">Tip: jsonplaceholder and dummyjson usually allow browser requests.</p>
+                      <p className="text-xs text-[#666] mt-2 font-mono">These examples allow browser requests.</p>
                     ) : null}
                   </div>
                 </div>
@@ -393,7 +393,6 @@ export default function RequestBuilderPage() {
                   <p className="text-sm text-[#888] font-mono">These will appear here.</p>
                 )}
               </div>
-              <p className="mt-1.5 text-[11px] text-[#666]">You can ignore these while you are learning.</p>
             </div>
 
             <div>
@@ -422,7 +421,7 @@ export default function RequestBuilderPage() {
                       <Globe size={22} className="text-[#888]" />
                     </div>
                     <p className="font-display font-bold text-ink">Nothing yet</p>
-                    <p className="text-sm text-[#666] mt-1 max-w-xs">Pick an example above or type an address, then click Send the request.</p>
+                    <p className="text-sm text-[#666] mt-1 max-w-xs">Pick an example, then click Send.</p>
                   </div>
                 )}
               </div>
@@ -432,7 +431,7 @@ export default function RequestBuilderPage() {
 
         <div className="mt-6 p-4 bg-[#F2F4FF] border-2 border-ink rounded-xl shadow-[3px_3px_0px_#171717]">
           <p className="text-sm text-[#444]">
-            <span className="font-semibold text-ink">Good to know:</span> This sends a real request from your browser. Some websites do not allow this — that is called CORS, and it is normal. For a safe place to practise, use the <Link to="/playground" className="underline decoration-2 decoration-lime underline-offset-4 font-semibold text-ink">Visual Simulator</Link>.
+            <span className="font-semibold text-ink">Good to know:</span> This is a real browser request. Some sites block it (CORS) — that's normal. For a safe place to practise, use the <Link to="/playground" className="underline decoration-2 decoration-lime underline-offset-4 font-semibold text-ink">Visual Simulator</Link>.
           </p>
         </div>
       </div>

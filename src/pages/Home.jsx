@@ -370,7 +370,7 @@ export default function Home() {
               One place to <span className="bg-periwinkle/60 px-2">poke at APIs</span> safely.
             </h2>
             <p className="mt-4 text-lg text-[#555]">
-              Each lab focuses on one idea. Open any of them, try something, and see what happens.
+              Open any lab and try it.
             </p>
           </div>
 
@@ -426,7 +426,7 @@ export default function Home() {
             <div className="max-w-2xl mb-8">
               <p className="section-kicker">The big picture</p>
               <h2 className="font-display font-bold text-3xl sm:text-4xl text-ink">Every API call follows the same story.</h2>
-              <p className="mt-3 text-[#555] text-lg">Five steps. After this, the rest is easy.</p>
+              <p className="mt-3 text-[#555] text-lg">Five steps.</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -473,7 +473,7 @@ export default function Home() {
             <div>
               <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#3f5a10] mb-2">Ready?</p>
               <h2 className="font-display font-bold text-3xl md:text-4xl text-ink">Stop guessing. Start sending requests.</h2>
-              <p className="mt-2 text-[#33420d] text-lg max-w-xl">The best way to understand APIs is to poke them and watch what comes back.</p>
+              <p className="mt-2 text-[#33420d] text-lg max-w-xl">Try it and watch what comes back.</p>
             </div>
             <Link to="/playground" className="nb-btn nb-btn-dark flex-shrink-0">
               Open the Playground <ArrowRight size={18} />
